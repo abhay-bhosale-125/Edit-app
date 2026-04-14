@@ -1,0 +1,32 @@
+/* Custom styling to match the admin login design precisely */
+
+.otp-input-login-style {
+    width: 100%;
+    padding: 16px 20px;
+    border: 1.5px solid #E0E7FF;
+    border-radius: 12px;
+    background-color: #F0F4FF;
+    /* Soft blue background from screenshot */
+    color: #1A1714;
+    font-size: 1.8rem !important;
+    /* Large and clear */
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 12px;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.otp-input-login-style:focus {
+    border-color: #C9A84C;
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.15);
+}
+
+.otp-input-login-style::placeholder {
+    font-size: 0.95rem;
+    /* Small placeholder as requested */
+    letter-spacing: 0;
+    color: #94A3B8;
+    font-weight: 400;
+}

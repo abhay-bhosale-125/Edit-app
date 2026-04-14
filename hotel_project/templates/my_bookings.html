@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% block title %}My Bookings - Royal Stay Hotel{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="page-header-content">
+        <h1><i class="fas fa-receipt"></i> My Bookings</h1>
+        <p>Enter your email address to look up your reservations.</p>
+        <nav aria-label="breadcrumb">
+            <span><a href="{{ url_for('index') }}">Home</a> &rsaquo; My Bookings</span>
+        </nav>
+    </div>
+</div>
+
+<section class="form-section">
+    <div class="mybookings-container">
+
+        <!-- Search Form -->
+        <div class="search-card">
+            <div class="search-card-header">
+                <i class="fas fa-search"></i>
+                <h2>Find Your Reservation</h2>
+                <p>We'll look up all bookings linked to your email.</p>
+            </div>
+            <form action="{{ url_for('my_bookings') }}" method="POST" class="search-form">
+                <div class="search-row">
+                    <div class="form-group" style="flex:1; margin-bottom:0;">
+                        <label for="email"><i class="fas fa-envelope"></i> Your Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com"
+                            value="{{ search_email }}" required autocomplete="email">
+                    </div>
+                    <button type="submit" class="btn btn-gold" style="align-self:flex-end;">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Results -->
+        {% if searched %}
+        {% if bookings %}
+        <div class="mybookings-results">
+            <h3 class="results-title">
+                <i class="fas fa-check-circle" style="color:#28a745;"></i>
+                Found {{ bookings|length }} booking(s) for <span style="color:var(--gold-dark);">{{ search_email
+                    }}</span>
+            </h3>
+
+            <div class="booking-cards-grid">
+                {% for b in bookings %}
+                <div class="booking-detail-card">
+                    <!-- Card Header: Room type + booking ID -->
+                    <div class="bdc-header bdc-{{ b.room_type | lower }}">
+                        <div>
+                            <span class="bdc-room-type">{{ b.room_type }} Room</span>
+                            <span class="bdc-id">Booking #{{ b.id }}</span>
+                        </div>
+                        <i class="fas fa-bed bdc-icon"></i>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="bdc-body">
+                        <div class="bdc-row">
+                            <span class="bdc-label"><i class="fas fa-user"></i> Guest</span>
+                            <span class="bdc-value">{{ b.customer_name }}</span>
+                        </div>
+                        <div class="bdc-row">
+                            <span class="bdc-label"><i class="fas fa-phone"></i> Phone</span>
+                            <span class="bdc-value">{{ b.phone }}</span>
+                        </div>
+                        <div class="bdc-row">
+                            <span class="bdc-label"><i class="fas fa-calendar-alt"></i> Check-in</span>
+                            <span class="bdc-value bdc-date">{{ b.check_in }}</span>
+                        </div>
+                        <div class="bdc-row">
+                            <span class="bdc-label"><i class="fas fa-calendar-check"></i> Check-out</span>
+                            <span class="bdc-value bdc-date">{{ b.check_out }}</span>
+                        </div>
+                        {% set nights = (b.check_out - b.check_in).days %}
+                        <div class="bdc-row">
+                            <span class="bdc-label"><i class="fas fa-moon"></i> Nights</span>
+                            <span class="bdc-value">{{ nights }} night(s)</span>
+                        </div>
+                        <div class="bdc-row bdc-booked-on">
+                            <span class="bdc-label"><i class="fas fa-clock"></i> Booked on</span>
+                            <span class="bdc-value">{{ b.booking_date.strftime('%d %b %Y, %I:%M %p') }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer: status -->
+                    <div class="bdc-footer">
+                        <span class="status-badge status-available">
+                            <i class="fas fa-check-circle"></i> Confirmed
+                        </span>
+                        <a href="{{ url_for('book') }}" class="btn btn-gold btn-sm">
+                            <i class="fas fa-plus"></i> Book Again
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% else %}
+        <!-- No bookings found -->
+        <div class="empty-state" style="margin-top:32px;">
+            <i class="fas fa-inbox"></i>
+            <h3>No bookings found</h3>
+            <p>We couldn't find any reservations for <strong>{{ search_email }}</strong>.</p>
+            <a href="{{ url_for('book') }}" class="btn btn-gold">
+                <i class="fas fa-calendar-plus"></i> Make a Booking
+            </a>
+        </div>
+        {% endif %}
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

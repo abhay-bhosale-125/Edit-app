@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+{% block title %}Book a Room - Royal Stay Hotel{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="page-header-content">
+        <h1><i class="fas fa-calendar-check"></i> Book a Room</h1>
+        <p>Fill in your details below to reserve your perfect stay with us.</p>
+        <nav aria-label="breadcrumb">
+            <span><a href="{{ url_for('index') }}">Home</a> &rsaquo; Book Room</span>
+        </nav>
+    </div>
+</div>
+
+<!-- Booking Form Section -->
+<section class="form-section">
+    <div class="form-container">
+
+        <div class="form-card">
+            <div class="form-card-header">
+                <i class="fas fa-concierge-bell"></i>
+                <h2>Reservation Details</h2>
+                <p>All fields are required</p>
+            </div>
+
+            <!-- Booking Form -->
+            <form action="{{ url_for('book') }}" method="POST" class="booking-form" id="bookingForm">
+
+                <!-- Row 1: Name & Email -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customer_name">
+                            <i class="fas fa-user"></i> Full Name
+                        </label>
+                        <input type="text" id="customer_name" name="customer_name" placeholder="Enter your full name"
+                            required autocomplete="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fas fa-envelope"></i> Email Address
+                        </label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required
+                            autocomplete="email">
+                    </div>
+                </div>
+
+                <!-- Row 2: Phone & Room Type -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">
+                            <i class="fas fa-phone"></i> Phone Number
+                        </label>
+                        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required
+                            autocomplete="tel">
+                    </div>
+                    <div class="form-group">
+                        <label for="room_type">
+                            <i class="fas fa-door-open"></i> Room Type
+                        </label>
+                        <select id="room_type" name="room_type" required>
+                            <option value="" disabled selected>Select a room type</option>
+                            <option value="Standard"
+                                data-price="{{ room_prices.get('Standard', 999) }}" {% if
+                                request.args.get('room')=='Standard' %}selected{% endif %}>
+                                Standard — ₹{{ room_prices.get('Standard', 999) }}/night
+                            </option>
+                            <option value="Deluxe"
+                                data-price="{{ room_prices.get('Deluxe', 1700) }}" {% if
+                                request.args.get('room')=='Deluxe' %}selected{% endif %}>
+                                Deluxe — ₹{{ room_prices.get('Deluxe', 1700) }}/night
+                            </option>
+                            <option value="Suite"
+                                data-price="{{ room_prices.get('Suite', 3000) }}" {% if
+                                request.args.get('room')=='Suite' %}selected{% endif %}>
+                                Suite — ₹{{ room_prices.get('Suite', 3000) }}/night
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 3: Check-in & Check-out -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="check_in">
+                            <i class="fas fa-calendar-alt"></i> Check-in Date
+                        </label>
+                        <input type="date" id="check_in" name="check_in" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="check_out">
+                            <i class="fas fa-calendar-check"></i> Check-out Date
+                        </label>
+                        <input type="date" id="check_out" name="check_out" required>
+                    </div>
+                </div>
+
+                <!-- Price Summary (dynamic, shown via JS) -->
+                <div class="price-summary" id="priceSummary" style="display:none;">
+                    <div class="price-summary-inner">
+                        <i class="fas fa-receipt"></i>
+                        <span id="summaryText">Estimated Total: —</span>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-gold btn-block" id="submitBtn">
+                    <i class="fas fa-check-circle"></i> Confirm Booking
+                </button>
+            </form>
+        </div>
+
+        <!-- Side Info -->
+        <div class="form-sidebar">
+            <div class="sidebar-card">
+                <h3><i class="fas fa-info-circle"></i> Booking Info</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> Free cancellation within 24 hours</li>
+                    <li><i class="fas fa-check"></i> Check-in: 2:00 PM onwards</li>
+                    <li><i class="fas fa-check"></i> Check-out: before 11:00 AM</li>
+                    <li><i class="fas fa-check"></i> Complimentary breakfast included</li>
+                    <li><i class="fas fa-check"></i> Free airport shuttle available</li>
+                </ul>
+            </div>
+            <div class="sidebar-card contact-card">
+                <h3><i class="fas fa-headset"></i> Need Help?</h3>
+                <p>Our concierge team is available 24/7 to assist you.</p>
+                <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fas fa-envelope"></i> bookings@royalstay.com</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Set minimum date to today for check-in
+    const today = new Date().toISOString().split('T')[0];
+    const checkIn = document.getElementById('check_in');
+    const checkOut = document.getElementById('check_out');
+    checkIn.min = today;
+
+    // When check-in changes, update check-out minimum
+    checkIn.addEventListener('change', () => {
+        checkOut.min = checkIn.value;
+        if (checkOut.value && checkOut.value <= checkIn.value) {
+            checkOut.value = '';
+        }
+        updatePriceSummary();
+    });
+
+    checkOut.addEventListener('change', updatePriceSummary);
+    document.getElementById('room_type').addEventListener('change', updatePriceSummary);
+
+    // Room prices map - build dynamically from the select options' data-price attributes
+    const prices = {};
+    document.querySelectorAll('#room_type option[data-price]').forEach(opt => {
+        if (opt.value) {
+            prices[opt.value] = parseFloat(opt.getAttribute('data-price')) || 0;
+        }
+    });
+
+    function updatePriceSummary() {
+        const roomType = document.getElementById('room_type').value;
+        const inDate = checkIn.value;
+        const outDate = checkOut.value;
+        const summary = document.getElementById('priceSummary');
+
+        if (roomType && inDate && outDate && outDate > inDate) {
+            const nights = Math.ceil((new Date(outDate) - new Date(inDate)) / 86400000);
+            const total = (prices[roomType] * nights).toFixed(2);
+            document.getElementById('summaryText').textContent =
+                `${nights} night(s) × ₹${prices[roomType]} = ₹${total} estimated total`;
+            summary.style.display = 'block';
+        } else {
+            summary.style.display = 'none';
+        }
+    }
+</script>
+{% endblock %}

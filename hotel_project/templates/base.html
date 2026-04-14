@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Royal Stay Hotel Management System - Luxury stays for discerning guests.">
+    <title>{% block title %}Royal Stay Hotel{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- ============================================================
+     NAVIGATION BAR
+============================================================ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <!-- Brand / Logo -->
+            <a href="{{ url_for('index') }}" class="nav-brand">
+                <i class="fas fa-crown"></i>
+                <span>Royal Stay</span>
+            </a>
+
+            <!-- Hamburger button for mobile -->
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+
+            <!-- Navigation Links -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="{{ url_for('index') }}"
+                        class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">Home</a></li>
+                <li><a href="{{ url_for('rooms') }}"
+                        class="nav-link {% if request.endpoint == 'rooms' %}active{% endif %}">Rooms</a></li>
+                <li><a href="{{ url_for('book') }}"
+                        class="nav-link {% if request.endpoint == 'book' %}active{% endif %}">Book Room</a></li>
+                <li><a href="{{ url_for('my_bookings') }}"
+                        class="nav-link {% if request.endpoint == 'my_bookings' %}active{% endif %}">My Bookings</a>
+                </li>
+                <li><a href="{{ url_for('admin_login') }}"
+                        class="nav-link {% if request.endpoint == 'admin_login' or request.endpoint == 'admin_dashboard' %}active{% endif %}">Admin
+                        Login</a></li>
+                <li><a href="{{ url_for('contact') }}"
+                        class="nav-link {% if request.endpoint == 'contact' %}active{% endif %}">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+     FLASH MESSAGES
+============================================================ -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-container">
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">
+            <span>{{ message }}</span>
+            <button class="alert-close" onclick="this.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <!-- ============================================================
+     PAGE CONTENT
+============================================================ -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ============================================================
+     FOOTER
+============================================================ -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <i class="fas fa-crown"></i>
+                <h3>Royal Stay</h3>
+                <p>Where luxury meets comfort. Experience the finest hospitality.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+                    <li><a href="{{ url_for('rooms') }}">Rooms</a></li>
+                    <li><a href="{{ url_for('book') }}">Book Now</a></li>
+                    <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Royal Avenue, Mumbai, India</p>
+                <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fas fa-envelope"></i> info@royalstay.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Royal Stay Hotel. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+     SCRIPTS
+============================================================ -->
+    <script>
+        // ---- Navbar scroll effect ----
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // ---- Mobile menu toggle ----
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('open');
+            navToggle.classList.toggle('active');
+        });
+
+        // ---- Auto-dismiss flash alerts after 4 seconds ----
+        setTimeout(() => {
+            document.querySelectorAll('.alert').forEach(alert => {
+                alert.style.opacity = '0';
+                setTimeout(() => alert.remove(), 400);
+            });
+        }, 4000);
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

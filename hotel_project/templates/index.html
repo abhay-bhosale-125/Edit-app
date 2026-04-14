@@ -1,0 +1,204 @@
+{% extends 'base.html' %}
+{% block title %}Home - Royal Stay Hotel{% endblock %}
+
+{% block content %}
+
+<!-- ============================================================
+     HERO / BANNER SECTION
+============================================================ -->
+<section class="hero" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <p class="hero-tagline">Welcome to Luxury</p>
+        <h1 class="hero-title">Experience the Royal Stay</h1>
+        <p class="hero-subtitle">
+            Indulge in world-class hospitality, elegant rooms, and unforgettable memories.
+            Your dream getaway starts here.
+        </p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('book') }}" class="btn btn-gold">
+                <i class="fas fa-calendar-check"></i> Book Now
+            </a>
+            <a href="{{ url_for('rooms') }}" class="btn btn-outline">
+                <i class="fas fa-door-open"></i> Explore Rooms
+            </a>
+        </div>
+    </div>
+    <!-- Scroll-down indicator -->
+    <a href="#features" class="scroll-down">
+        <i class="fas fa-chevron-down"></i>
+    </a>
+</section>
+
+<!-- ============================================================
+     FEATURES / WHY CHOOSE US
+============================================================ -->
+<section class="features-section" id="features">
+    <div class="section-container">
+        <div class="section-header">
+            <span class="section-label">Why Choose Us</span>
+            <h2>A Stay Like No Other</h2>
+            <p>Every detail is crafted to ensure an extraordinary experience.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-star"></i></div>
+                <h3>5-Star Service</h3>
+                <p>Our dedicated staff provides round-the-clock personalized service for every guest.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-utensils"></i></div>
+                <h3>Fine Dining</h3>
+                <p>Savour exquisite cuisine crafted by world-renowned chefs using fresh, local ingredients.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-spa"></i></div>
+                <h3>Luxury Spa</h3>
+                <p>Rejuvenate body and soul at our award-winning spa and wellness centre.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-swimming-pool"></i></div>
+                <h3>Infinity Pool</h3>
+                <p>Unwind in our stunning rooftop infinity pool with breathtaking city views.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     ROOMS PREVIEW SECTION
+============================================================ -->
+<section class="rooms-preview-section">
+    <div class="section-container">
+        <div class="section-header">
+            <span class="section-label">Our Rooms</span>
+            <h2>Choose Your Perfect Room</h2>
+            <p>From comfortable standard rooms to opulent suites — your ideal stay awaits.</p>
+        </div>
+        <div class="rooms-preview-grid">
+
+            <!-- Standard Room -->
+            <div class="room-preview-card">
+                <div class="room-preview-img standard-img">
+                    <div class="room-img-overlay">
+                        <span class="room-badge">Standard</span>
+                    </div>
+                </div>
+                <div class="room-preview-body">
+                    <h3>Standard Room</h3>
+                    <p>Modern comfort with all essential amenities. Perfect for business travellers and short stays.</p>
+                    <div class="room-preview-footer">
+                        <span class="price"><strong>₹{{ room_prices.get('Standard', 999)
+                                }}</strong> / night</span>
+                        <a href="{{ url_for('book') }}"
+                            class="btn btn-gold btn-sm">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deluxe Room -->
+            <div class="room-preview-card featured-card">
+                <div class="room-preview-img deluxe-img">
+                    <div class="room-img-overlay">
+                        <span class="room-badge">Deluxe</span>
+                        <span class="popular-tag">Most Popular</span>
+                    </div>
+                </div>
+                <div class="room-preview-body">
+                    <h3>Deluxe Room</h3>
+                    <p>Spacious interiors, premium furnishings, and stunning views. An elevated experience.</p>
+                    <div class="room-preview-footer">
+                        <span class="price"><strong>₹{{ request.args.get('price', room_prices.get('Deluxe', 1799))
+                                }}</strong> / night</span>
+                        <a href="{{ url_for('book') }}"
+                            class="btn btn-gold btn-sm">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suite -->
+            <div class="room-preview-card">
+                <div class="room-preview-img suite-img">
+                    <div class="room-img-overlay">
+                        <span class="room-badge">Suite</span>
+                    </div>
+                </div>
+                <div class="room-preview-body">
+                    <h3>Luxury Suite</h3>
+                    <p>The pinnacle of luxury. A private living space with exclusive butler service.</p>
+                    <div class="room-preview-footer">
+                        <span class="price"><strong>₹{{ request.args.get('price', room_prices.get('Suite', 3999))
+                                }}</strong> / night</span>
+                        <a href="{{ url_for('book') }}"
+                            class="btn btn-gold btn-sm">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-cta">
+            <a href="{{ url_for('rooms') }}" class="btn btn-outline-dark">
+                View All Rooms <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+============================================================ -->
+<section class="testimonials-section">
+    <div class="section-container">
+        <div class="section-header light">
+            <span class="section-label">Guest Reviews</span>
+            <h2>What Our Guests Say</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                        class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"Absolute perfection. The suite was breathtaking and the staff was incredibly attentive. Will
+                    definitely return!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">A</div>
+                    <div><strong>Aisha Sharma</strong><span>Mumbai</span></div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                        class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"The booking process was so smooth and the deluxe room exceeded all my expectations. Truly a royal
+                    experience."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">R</div>
+                    <div><strong>Rahul Verma</strong><span>Delhi</span></div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                        class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"From check-in to check-out, every moment was magical. The spa and pool are world-class. Highly
+                    recommended!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">P</div>
+                    <div><strong>Priya Nair</strong><span>Bangalore</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     CALL TO ACTION (CTA)
+============================================================ -->
+<section class="cta-section">
+    <div class="section-container">
+        <h2>Ready for Your Royal Experience?</h2>
+        <p>Book your dream stay today and enjoy exclusive member perks and early check-in privileges.</p>
+        <a href="{{ url_for('book') }}" class="btn btn-gold btn-lg">
+            <i class="fas fa-calendar-check"></i> Reserve Your Room
+        </a>
+    </div>
+</section>
+
+{% endblock %}
